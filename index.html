@@ -8,62 +8,63 @@
   body {
     margin: 0;
     height: 100vh;
-    background: #fff0f5;
+    background: #f5f5f5;
     display: flex;
-    align-items: center;
     justify-content: center;
-    font-family: "Comic Sans MS", cursive;
+    align-items: center;
+    font-family: Arial, sans-serif;
   }
 
-  .container {
+  .card {
+    background: white;
+    padding: 40px 30px;
+    width: 350px;
+    border-radius: 12px;
     text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
   }
 
-  img {
-    width: 220px;
-    animation: bounce 2s infinite;
+  .card img {
+    width: 180px;
+    margin-bottom: 20px;
   }
 
-  h1 {
-    font-size: 36px;
-    margin: 20px 0;
-    color: #333;
+  h2 {
+    margin-bottom: 25px;
+    font-weight: 600;
   }
 
   .buttons {
     position: relative;
-    height: 80px;
+    height: 90px;
   }
 
   button {
-    padding: 12px 28px;
-    border-radius: 25px;
+    padding: 12px 26px;
+    border-radius: 20px;
     border: none;
-    font-size: 18px;
+    font-size: 16px;
     cursor: pointer;
-    margin: 10px;
-    transition: 0.3s;
   }
 
   #yes {
-    background: #ff5c8a;
+    background: #ff5b8c;
     color: white;
+    margin-right: 15px;
   }
 
   #no {
-    background: #ffc0cb;
+    background: #ff9bb5;
+    color: white;
     position: absolute;
-  }
-
-  @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+    left: 180px;
+    top: 0;
   }
 
   .confetti {
     position: fixed;
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
     top: -10px;
     animation: fall 3s linear forwards;
   }
@@ -78,48 +79,66 @@
 </head>
 
 <body>
-<div class="container">
 
-  <!-- Cute GIF -->
-  <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYzU0M2ZlMjQzOWRkMWQ0ZWIxZWM1ZGYxYjcxYmQ2NWEyYzZkM2NhYSZjdD1n/MDJ9IbxxvDUQM/giphy.gif">
+<div class="card">
+  <img src="https://i.imgur.com/1Q9Z1Zm.png" alt="Cute bears">
 
-  <h1>Soumya, do you love me? 💕</h1>
+  <h2 id="question">Do you love me?</h2>
 
-  <div class="buttons">
-    <button id="yes">Yes 💖</button>
-    <button id="no">No 🙈</button>
+  <div class="buttons" id="btnArea">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
   </div>
-
 </div>
 
 <script>
   const noBtn = document.getElementById("no");
   const yesBtn = document.getElementById("yes");
+  const question = document.getElementById("question");
+  const btnArea = document.getElementById("btnArea");
 
-  // Make NO button shy
-  noBtn.addEventListener("mouseover", () => {
-    const x = Math.random() * 250;
-    const y = Math.random() * 50;
+  const texts = [
+    "Are you sure? 🥺",
+    "Think again 😳",
+    "Don’t break my heart 💔",
+    "No is shy 🙈",
+    "You can’t say no 😭"
+  ];
+
+  let i = 0;
+
+  noBtn.addEventListener("mouseenter", () => {
+    // Change text
+    question.innerText = texts[i % texts.length];
+    i++;
+
+    // Container dimensions
+    const areaRect = btnArea.getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+
+    const maxX = areaRect.width - btnRect.width;
+    const maxY = areaRect.height - btnRect.height;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
     noBtn.style.left = x + "px";
     noBtn.style.top = y + "px";
   });
 
-  // YES button confetti + message
   yesBtn.addEventListener("click", () => {
-    for (let i = 0; i < 80; i++) {
-      const confetti = document.createElement("div");
-      confetti.classList.add("confetti");
-      confetti.style.left = Math.random() * window.innerWidth + "px";
-      confetti.style.backgroundColor =
-        `hsl(${Math.random() * 360}, 100%, 70%)`;
-      document.body.appendChild(confetti);
+    question.innerText = "Yayyy!! I love you Soumya 💕";
 
-      setTimeout(() => confetti.remove(), 3000);
+    for (let j = 0; j < 70; j++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * window.innerWidth + "px";
+      c.style.background =
+        `hsl(${Math.random() * 360},100%,70%)`;
+      document.body.appendChild(c);
+
+      setTimeout(() => c.remove(), 3000);
     }
-
-    setTimeout(() => {
-      alert("Yayyy!! I love you too Soumya 💞🥰");
-    }, 300);
   });
 </script>
 
